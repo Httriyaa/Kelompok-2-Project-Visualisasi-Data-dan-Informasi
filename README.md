@@ -1,5 +1,5 @@
 # Kelompok 2 Project Visualisasi Data dan Informasi
-Repository ini dibuat untuk memenuhi UAS mata kuliah Visualisasi Data dan Informasi
+Repository ini dibuat untuk memenuhi UAS mata kuliah Visualisasi Data dan Informasi. Tujuan SDGs yang dipilih adalah poin kedua, yaitu No Poverty (Tanpa Kelaparan).
 
 Anggota Kelompok:
 1. Athaya Naurah Safa Dini (K1D025065)
