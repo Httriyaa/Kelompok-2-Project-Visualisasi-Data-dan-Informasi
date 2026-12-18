@@ -74,7 +74,7 @@ matriks_cor <- cor(variabel_num, method = "spearman")
 print(round(matriks_cor, 4))
 
 
-# Visualisasi 1: HEATMAP KORELASI
+# Visualisasi 1: Heatmap Korelasi
 # 1. Pilih hanya 3 variabel (tanpa kolom Produksi)
 variabel_num <- df_gabungan %>%
   select(Luas_Panen, Produktivitas, PoU)
@@ -95,7 +95,7 @@ ggcorrplot(
   ggtheme = theme_minimal()
 )
 
-# Visualisasi 2: SCATTER PLOT 1 (PRODUKTIVITAS PADI VS PoU)
+# Visualisasi 2: Scatter Plot (Produktivitas Padi VS PoU)
 ggplot(df_gabungan, aes(x = Produktivitas, y = PoU)) +
   geom_point(color = "#1B7837", size = 3, alpha = 0.8) +
   geom_smooth(method = "lm", se = TRUE,
@@ -152,7 +152,7 @@ ggplot(df_bar, aes(x = reorder(Provinsi, PoU), y = PoU, fill = Status)) +
   )
 
 
-# 6. TAMBAHAN: PEMERIKSAAN KUALITAS DATA
+# 6. PEMERIKSAAN KUALITAS DATA
 # Memeriksa jumlah baris dan kolom
 dim(df_gabungan)
 
@@ -184,7 +184,7 @@ anti_join(df_padi, df_pou, by = "Provinsi")
 # pada dataset padi
 anti_join(df_pou, df_padi, by = "Provinsi")
 
-# 7. TAMBAHAN: MEMERIKSA NILAI YANG TIDAK WAJAR
+# 7. MEMERIKSA NILAI YANG TIDAK WAJAR
 # Memeriksa nilai negatif pada indikator padi
 df_gabungan %>%
   filter(
@@ -197,7 +197,7 @@ df_gabungan %>%
 df_gabungan %>%
   filter(PoU < 0 | PoU > 100)
 
-# 8. TAMBAHAN: STATISTIK DESKRIPTIF
+# 8. STATISTIK DESKRIPTIF
 statistik_deskriptif <- df_gabungan %>%
   summarise(
     across(
@@ -214,7 +214,7 @@ statistik_deskriptif <- df_gabungan %>%
 
 print(statistik_deskriptif)
 
-# 9. TAMBAHAN: MENAMPILKAN HASIL KORELASI DALAM TABEL
+# 9. MENAMPILKAN HASIL KORELASI DALAM TABEL
 # Membuat fungsi untuk mengambil hasil korelasi
 ambil_korelasi <- function(x, y, metode, nama_x) {
   
@@ -302,104 +302,3 @@ hasil_korelasi <- hasil_korelasi %>%
   )
 
 print(hasil_korelasi)
-
-# 11. TAMBAHAN: MENYIMPAN HASIL ANALISIS
-# Menyimpan data hasil penggabungan
-write.csv(
-  df_gabungan,
-  "data_gabungan_padi_pou.csv",
-  row.names = FALSE
-)
-
-# Menyimpan statistik deskriptif
-write.csv(
-  statistik_deskriptif,
-  "statistik_deskriptif.csv",
-  row.names = FALSE
-)
-
-# Menyimpan hasil korelasi
-write.csv(
-  hasil_korelasi,
-  "hasil_korelasi.csv",
-  row.names = FALSE
-)
-
-# 12. TAMBAHAN: MENYIMPAN VISUALISASI
-# Menyimpan heatmap
-grafik_heatmap <- ggcorrplot(
-  matriks_cor,
-  method = "square",
-  type = "lower",
-  lab = TRUE,
-  lab_size = 4,
-  colors = c("#B2182B", "white", "#2166AC"),
-  title = "Matriks Korelasi Spearman: Indikator Padi (2024) vs PoU (2025)",
-  ggtheme = theme_minimal()
-)
-
-ggsave(
-  "heatmap_korelasi.png",
-  plot = grafik_heatmap,
-  width = 8,
-  height = 6,
-  dpi = 300
-)
-
-
-# Menyimpan scatter plot produktivitas vs PoU
-grafik_produktivitas <- ggplot(
-  df_gabungan,
-  aes(x = Produktivitas, y = PoU)
-) +
-  geom_point(color = "#1B7837", size = 3, alpha = 0.8) +
-  geom_smooth(
-    method = "lm",
-    se = TRUE,
-    color = "#D95F02",
-    fill = "#FDB863",
-    alpha = 0.2
-  ) +
-  labs(
-    title = "Hubungan Produktivitas Padi (2024) dan PoU (2025)",
-    x = "Produktivitas Padi (Kuintal/Hektar)",
-    y = "Prevalensi Ketidakcukupan Konsumsi Pangan / PoU (%)"
-  ) +
-  theme_minimal()
-
-ggsave(
-  "scatter_produktivitas_pou.png",
-  plot = grafik_produktivitas,
-  width = 8,
-  height = 6,
-  dpi = 300
-)
-
-
-# Menyimpan scatter plot produksi vs PoU
-grafik_produksi <- ggplot(
-  df_gabungan,
-  aes(x = Produksi, y = PoU)
-) +
-  geom_point(color = "#2B8CBE", size = 3, alpha = 0.8) +
-  geom_smooth(
-    method = "lm",
-    se = TRUE,
-    color = "#E34A33",
-    alpha = 0.2
-  ) +
-  scale_x_log10(labels = comma) +
-  labs(
-    title = "Hubungan Total Produksi Padi (2024) dan PoU (2025)",
-    x = "Produksi Padi (Ton GKG - Skala Log10)",
-    y = "Prevalensi Ketidakcukupan Konsumsi Pangan / PoU (%)"
-  ) +
-  theme_minimal()
-
-ggsave(
-  "scatter_produksi_pou.png",
-  plot = grafik_produksi,
-  width = 8,
-  height = 6,
-  dpi = 300
-)
